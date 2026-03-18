@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Inventarios - Alba Luz</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --light: #ecf0f1;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--light); margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header { text-align: center; border-bottom: 2px solid var(--primary); margin-bottom: 20px; padding-bottom: 10px; }
+        .form-group { display: grid; grid-template-columns: 1fr 1fr 100px auto; gap: 10px; margin-bottom: 20px; }
+        input, select { padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; cursor: pointer; border: none; border-radius: 4px; transition: 0.3s; }
+        .btn-add { background-color: var(--accent); color: white; }
+        .btn-add:hover { background-color: #219150; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: var(--primary); color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .stock-low { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Control de Inventarios</h1>
+        <p>Registro de productos y existencias</p>
+    </header>
+
+    <div class="form-group">
+        <input type="text" id="producto" placeholder="Nombre del producto">
+        <select id="categoria">
+            <option value="Consumo Masivo">Consumo Masivo</option>
+            <option value="Reposición Constante">Reposición Constante</option>
+        </select>
+        <input type="number" id="cantidad" placeholder="Cant.">
+        <button class="btn-add" onclick="agregarProducto()">Agregar</button>
+    </div>
+
+    <table id="tablaInventario">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+</div>
+
+<script>
+    function agregarProducto() {
+        const nombre = document.getElementById('producto').value;
+        const categoria = document.getElementById('categoria').value;
+        const cantidad = document.getElementById('cantidad').value;
+        const tabla = document.getElementById('tablaInventario').getElementsByTagName('tbody')[0];
+
+        if(nombre === '' || cantidad === '') {
+            alert("Por favor, completa todos los campos");
+            return;
+        }
+
+        const nuevaFila = tabla.insertRow();
+        
+        const estado = cantidad < 10 ? '<span class="stock-low">Reabastecer</span>' : 'Ok';
+
+        nuevaFila.innerHTML = `
+            <td>${nombre}</td>
+            <td>${categoria}</td>
+            <td>${cantidad}</td>
+            <td>${estado}</td>
+        `;
+
+        // Limpiar campos
+        document.getElementById('producto').value = '';
+        document.getElementById('cantidad').value = '';
+    }
+</script>
+
+</body>
+</html>
